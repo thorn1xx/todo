@@ -4,6 +4,7 @@ import Notes from "./components/Notes"
 import editIcon from '/public/images/edit.svg'
 import Modal from "./components/Modal"
 import NotesContext from "./context"
+import { t } from "i18next"
 
 
 function App() {
@@ -92,15 +93,15 @@ function App() {
       {isDeleteModalOpen && (
         <div className="modal">
             <div className="modal__box">
-              <h2>Удалить заметку?</h2>
+              <h2>{t('deleteNote')}</h2>
               <div className="modal__box-buttons">
                 <button 
                   className="modal__box-button color2" 
-                  onClick={cancelDelete}>Отмена
+                  onClick={cancelDelete}>{t('cancel')}
                 </button>
                 <button 
                   className="modal__box-button color" 
-                  onClick={confirmDelete}>Удалить
+                  onClick={confirmDelete}>{t('delete')}
                 </button>
               </div>
             </div>
